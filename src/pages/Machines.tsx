@@ -1,9 +1,10 @@
+import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
 import { SpecTable } from "../components/SpecTable";
 import { Button } from "../components/ui/Button";
-import { contact, gallery, images, machines } from "../data/site";
+import { gallery, images, machines } from "../data/site";
 
 export function Machines() {
   return (
@@ -57,7 +58,7 @@ export function Machines() {
               <SectionHeading eyebrow="Machine gallery" title="Recent builds, rebuilds and site-ready equipment." className="text-white [&_h2]:text-white [&_p]:text-white/70" />
             </Reveal>
             <Reveal delay={200}>
-              <Button asChild variant="outline"><a href={`mailto:${contact.email}`}>Ask About a Build</a></Button>
+              <Button asChild variant="outline"><Link to="/contact">Ask About a Build</Link></Button>
             </Reveal>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
