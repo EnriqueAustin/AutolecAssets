@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Factory, Gauge, HardHat, Leaf, Star, Warehouse, Wheat, Wrench } from "lucide-react";
+import { ArrowRight, CheckCircle2, Factory, Gauge, Package, Recycle, Sprout, Wheat, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Accordion } from "../components/Accordion";
 import { ContactForm } from "../components/ContactForm";
@@ -7,9 +7,9 @@ import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
 import { Button } from "../components/ui/Button";
-import { contact, faqs, images, industries, reviews, services, stats } from "../data/site";
+import { contact, faqs, images, industries, services, stats } from "../data/site";
 
-const industryIcons = { wheat: Wheat, grain: Warehouse, citrus: Leaf, construction: HardHat };
+const industryIcons = { grain: Wheat, maize: Sprout, compost: Recycle, custom: Package };
 
 export function Home() {
   return (
@@ -18,6 +18,7 @@ export function Home() {
         title="Agricultural Machinery Repair, Maintenance & Manufacturing"
         description="Autolec Assets manufactures, repairs and maintains agricultural machinery, vehicles and equipment in Middelburg, South Africa — including high-capacity baggers and de-baggers."
         path="/"
+        siteNameFirst
       />
       {/* Hero */}
       <section className="clip-angle relative min-h-[720px] overflow-hidden bg-ink text-white">
@@ -156,7 +157,7 @@ export function Home() {
               <SectionHeading
                 eyebrow="Our machines"
                 title="Baggers and de-baggers designed for high throughput and simpler maintenance."
-                copy="Autolec machines are designed around real operator needs: standard tractor compatibility, accessible components, metric parts and robust site performance."
+                copy="AAA machines are designed around real operator needs: standard tractor compatibility, accessible components, metric parts and robust site performance."
               />
             </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -181,39 +182,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* Google rating */}
-      <section className="bg-ink py-20 text-white">
-        <div className="mx-auto max-w-3xl px-4 text-center md:px-6">
-          <Reveal>
-            <p className="mb-3 text-sm font-extrabold uppercase tracking-wide text-autolec-green">Rated on Google</p>
-            <div className="flex items-center justify-center gap-3">
-              <span className="font-display text-6xl leading-none">{reviews.rating.toFixed(1)}</span>
-              <span className="flex" aria-label={`${reviews.rating} out of 5 stars`}>
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <Star
-                    key={n}
-                    size={28}
-                    className={n < Math.round(reviews.rating) ? "fill-amber-400 text-amber-400" : "fill-white/15 text-white/15"}
-                  />
-                ))}
-              </span>
-            </div>
-            <p className="mt-4 text-white/70">
-              Based on {reviews.count} verified Google reviews — including{" "}
-              {reviews.authors.map((a, i) => (
-                <span key={a.name}>
-                  {i > 0 && " and "}
-                  <span className="font-semibold text-white">{a.name}</span>
-                  {a.localGuide && <span className="text-white/50"> (Local Guide)</span>}
-                </span>
-              ))}.
-            </p>
-            <Button asChild className="mt-8">
-              <a href={reviews.url} target="_blank" rel="noreferrer">Read our Google reviews</a>
-            </Button>
-          </Reveal>
-        </div>
-      </section>
+      {/* Google rating section hidden for now (revision round 1) — re-enable with the
+          `reviews` data in src/data/site.ts once there are genuine reviews to show. */}
 
       {/* FAQ */}
       <section className="bg-mist py-20">

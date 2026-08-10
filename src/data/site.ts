@@ -4,6 +4,7 @@ export const contact = {
   office: "013 246 1461/46",
   gideon: "082 444 3875",
   heila: "072 214 5601",
+  whatsapp: "073 859 5637",
   email: "steenkampgideon@gmail.com",
   address: ["53 November St", "Middelburg", "1050", "South Africa"],
   facebook: "https://www.facebook.com/aaaautolec.co.za/",
@@ -141,30 +142,30 @@ export type GalleryItem = (typeof gallery)[number];
 
 export const industries = [
   {
-    title: "Sugar Cane",
-    copy: "Bagger and de-bagger equipment built for high-volume sugar cane operations.",
-    icon: "wheat" as const,
-  },
-  {
-    title: "Grain & Feed",
-    copy: "Loading and handling machinery suited for grain storage and feed lot sites.",
+    title: "Grain & Silos",
+    copy: "Baggers and de-baggers for grain storage and silo-bag operations.",
     icon: "grain" as const,
   },
   {
-    title: "Citrus & Farming",
-    copy: "Maintenance and repair support for citrus, crop and mixed farming operations.",
-    icon: "citrus" as const,
+    title: "Maize & Soya",
+    copy: "High-volume handling for maize, soya and other bulk grain crops.",
+    icon: "maize" as const,
   },
   {
-    title: "Construction",
-    copy: "Vehicle and equipment servicing for agricultural construction projects and site work.",
-    icon: "construction" as const,
+    title: "Compost",
+    copy: "Bagging and handling equipment for compost and processed organic material.",
+    icon: "compost" as const,
+  },
+  {
+    title: "Custom Silo Bagging",
+    copy: "Machines custom-built to bag almost any processed product to your spec.",
+    icon: "custom" as const,
   },
 ];
 
-// Verified Google Business rating. Quote text is intentionally omitted because
-// the public reviews are photo/star ratings without written testimonials —
-// add `quote` fields here only if real review text becomes available.
+// Google Business rating. Currently NOT rendered — the "Rated on Google" section is
+// hidden until there are genuine reviews to show (client request, revision round 1).
+// Kept here so the homepage section can be restored easily when reviews come in.
 export const reviews = {
   rating: 4.5,
   count: 2,

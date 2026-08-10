@@ -3,9 +3,14 @@
 @theme {
   --font-sans: "Inter", "Rubik", system-ui, sans-serif;
   --font-display: "Archivo Black", "Inter", system-ui, sans-serif;
-  --color-autolec-green: #3b7253;
-  --color-autolec-red: #723b3b;
-  --color-autolec-blue: #3b4a72;
+  /* Brand palette: Black / New Holland Blue / Bagger Red / White.
+     Token names are kept for a small, low-risk diff — note the mapping:
+       autolec-green = New Holland Blue (RAL 5002)  — PRIMARY accent
+       autolec-red   = Bagger Red (NCS S 2570-Y80R) — secondary
+       autolec-blue  = Black (ink)                  — third accent */
+  --color-autolec-green: #00387b;
+  --color-autolec-red: #a9261e;
+  --color-autolec-blue: #151816;
   --color-ink: #151816;
   --color-soil: #2d302b;
   --color-field: #f3f5ef;
@@ -149,8 +154,8 @@ img {
 }
 
 @keyframes pulse-soft {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 114, 83, 0.4); }
-  50% { box-shadow: 0 0 0 10px rgba(59, 114, 83, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 56, 123, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(0, 56, 123, 0); }
 }
 
 .animate-pulse-soft {

@@ -14,13 +14,13 @@ const overlay = Buffer.from(`
     </linearGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
-  <rect x="64" y="92" width="150" height="40" rx="6" fill="#3b7253"/>
+  <rect x="64" y="92" width="150" height="40" rx="6" fill="#00387b"/>
   <text x="80" y="120" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff" letter-spacing="1">AUTOLEC ASSETS</text>
   <text x="64" y="250" font-family="Arial Black, Arial, sans-serif" font-size="68" font-weight="900" fill="#ffffff">Agricultural machinery</text>
   <text x="64" y="328" font-family="Arial Black, Arial, sans-serif" font-size="68" font-weight="900" fill="#ffffff">built, repaired &amp;</text>
   <text x="64" y="406" font-family="Arial Black, Arial, sans-serif" font-size="68" font-weight="900" fill="#ffffff">maintained.</text>
   <text x="64" y="500" font-family="Arial, sans-serif" font-size="28" fill="#cdd3cb">Baggers &amp; de-baggers · Middelburg, South Africa</text>
-  <rect x="64" y="534" width="64" height="6" rx="3" fill="#3b7253"/>
+  <rect x="64" y="534" width="64" height="6" rx="3" fill="#00387b"/>
 </svg>`);
 
 await sharp("src/assets/gallery/goosen-sky.jpg")

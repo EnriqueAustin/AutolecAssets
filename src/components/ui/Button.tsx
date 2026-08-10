@@ -8,8 +8,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants = {
-  primary: "bg-autolec-green text-white hover:bg-[#315f46]",
-  secondary: "bg-autolec-red text-white hover:bg-[#5f3131]",
+  primary: "bg-autolec-green text-white hover:bg-[#002b5e]",
+  secondary: "bg-autolec-red text-white hover:bg-[#85180f]",
   outline: "border border-white/70 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-ink",
   ghost: "bg-transparent text-ink hover:bg-ink/5",
 };

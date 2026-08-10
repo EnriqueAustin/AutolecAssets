@@ -1,7 +1,7 @@
 import { contact } from "../data/site";
 
 export function WhatsAppFloat() {
-  const phone = contact.gideon.replace(/\s/g, "");
+  const phone = contact.whatsapp.replace(/\s/g, "");
   const url = `https://wa.me/27${phone.slice(1)}?text=${encodeURIComponent("Hi, I'd like to enquire about your services.")}`;
 
   return (
