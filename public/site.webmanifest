@@ -8,7 +8,6 @@
   "background_color": "#ffffff",
   "theme_color": "#00387b",
   "icons": [
-    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/favicon.png", "type": "image/png", "sizes": "806x683" }
   ]
 }
