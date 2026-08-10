@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Lightbox } from "../components/Lightbox";
 import { Reveal } from "../components/Reveal";
 import { Seo } from "../components/Seo";
@@ -11,14 +11,32 @@ type Filter = "All" | (typeof galleryCategories)[number];
 
 const filters: Filter[] = ["All", ...galleryCategories];
 
+const PAGE_SIZE = 9;
+
 export function Gallery() {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
+  const [page, setPage] = useState(1);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const gridTopRef = useRef<HTMLDivElement>(null);
 
   const items = useMemo(
     () => (activeFilter === "All" ? gallery : gallery.filter((item) => item.category === activeFilter)),
     [activeFilter],
   );
+
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = items.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+  const selectFilter = (filter: Filter) => {
+    setActiveFilter(filter);
+    setPage(1);
+  };
+
+  const goToPage = (next: number) => {
+    setPage(next);
+    gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const countFor = (filter: Filter) =>
     filter === "All" ? gallery.length : gallery.filter((item) => item.category === filter).length;
@@ -48,7 +66,7 @@ export function Gallery() {
               <button
                 key={filter}
                 type="button"
-                onClick={() => setActiveFilter(filter)}
+                onClick={() => selectFilter(filter)}
                 aria-pressed={active}
                 className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green ${
                   active
@@ -63,8 +81,10 @@ export function Gallery() {
           })}
         </div>
 
-        <div key={activeFilter} className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
-          {items.map((item, i) => {
+        <div ref={gridTopRef} className="scroll-mt-24" />
+
+        <div key={`${activeFilter}-${currentPage}`} className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
+          {pageItems.map((item, i) => {
             const galleryIndex = gallery.indexOf(item);
             return (
               <Reveal key={item.title} delay={(i % 3) * 100}>
@@ -94,6 +114,50 @@ export function Gallery() {
             );
           })}
         </div>
+
+        {totalPages > 1 && (
+          <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Gallery pages">
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-soil/80 transition-all duration-200 hover:border-autolec-green/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink/15 disabled:hover:text-soil/80"
+            >
+              <ArrowLeft size={16} /> Prev
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => {
+              const active = pageNumber === currentPage;
+              return (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  onClick={() => goToPage(pageNumber)}
+                  aria-label={`Page ${pageNumber}`}
+                  aria-current={active ? "page" : undefined}
+                  className={`min-h-11 min-w-11 rounded-full border px-4 py-2 text-sm font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green ${
+                    active
+                      ? "border-autolec-green bg-autolec-green text-white"
+                      : "border-ink/15 bg-white text-soil/80 hover:border-autolec-green/50 hover:text-ink"
+                  }`}
+                >
+                  {pageNumber}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              aria-label="Next page"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2 text-sm font-bold text-soil/80 transition-all duration-200 hover:border-autolec-green/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink/15 disabled:hover:text-soil/80"
+            >
+              Next <ArrowRight size={16} />
+            </button>
+          </nav>
+        )}
       </div>
 
       <div className="mx-auto mt-20 max-w-7xl px-4 md:px-6">
