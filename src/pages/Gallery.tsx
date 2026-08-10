@@ -92,18 +92,20 @@ export function Gallery() {
                   type="button"
                   onClick={() => setOpenIndex(galleryIndex)}
                   aria-label={`View ${item.title}`}
-                  className="mb-5 block w-full break-inside-avoid overflow-hidden rounded-md border border-ink/10 bg-field text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green"
+                  className="group mb-5 block w-full break-inside-avoid overflow-hidden rounded-md border border-ink/10 bg-field text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-autolec-green"
                 >
                   <figure>
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
+                    <div className="overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        width={item.width}
+                        height={item.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </div>
                     <figcaption className="px-4 py-3">
                       <span className="block text-sm font-bold text-ink">{item.title}</span>
                       <span className="mt-1 block text-sm leading-6 text-soil/75">{item.description}</span>
