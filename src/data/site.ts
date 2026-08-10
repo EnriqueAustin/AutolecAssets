@@ -2,6 +2,7 @@ import { autolecAsset, galleryAsset } from "../lib/assets";
 
 export const contact = {
   office: "013 246 1461/46",
+  officeTel: "+27132461461",
   gideon: "082 444 3875",
   heila: "072 214 5601",
   whatsapp: "073 859 5637",

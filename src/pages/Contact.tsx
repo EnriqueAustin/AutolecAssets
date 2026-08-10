@@ -34,7 +34,7 @@ export function Contact() {
                 {[
                   {
                     icon: <Phone size={18} />,
-                    href: `tel:${contact.office.replace(/\D/g, "")}`,
+                    href: `tel:${contact.officeTel}`,
                     label: "Phone",
                     lines: [`Office: ${contact.office}`, `Gideon: ${contact.gideon}`, `Heila: ${contact.heila}`],
                   },

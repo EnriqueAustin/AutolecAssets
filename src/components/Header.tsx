@@ -12,7 +12,7 @@ export function Header() {
       <div className="hidden bg-ink text-white md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs font-semibold">
           <div className="flex items-center gap-6">
-            <a className="flex items-center gap-2" href={`tel:${contact.office.replace(/\D/g, "")}`}>
+            <a className="flex items-center gap-2" href={`tel:${contact.officeTel}`}>
               <Phone size={14} /> Office: {contact.office}
             </a>
             <a className="flex items-center gap-2" href={`mailto:${contact.email}`}>

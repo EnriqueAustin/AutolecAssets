@@ -17,7 +17,7 @@ export function Footer() {
               <Link to="/contact">Get a Quote</Link>
             </Button>
             <Button asChild variant="outline">
-              <a href={`tel:${contact.office.replace(/\D/g, "")}`}>Call Office</a>
+              <a href={`tel:${contact.officeTel}`}>Call Office</a>
             </Button>
           </div>
         </div>
