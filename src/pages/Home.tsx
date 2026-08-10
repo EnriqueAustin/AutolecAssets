@@ -126,8 +126,8 @@ export function Home() {
             {industries.map((ind, i) => {
               const Icon = industryIcons[ind.icon];
               return (
-                <Reveal key={ind.title} delay={i * 120}>
-                  <div className="rounded-md border border-ink/10 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-autolec-green/30 hover:shadow-lg hover:shadow-autolec-green/5">
+                <Reveal key={ind.title} delay={i * 120} className="h-full">
+                  <div className="flex h-full flex-col rounded-md border border-ink/10 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-autolec-green/30 hover:shadow-lg hover:shadow-autolec-green/5">
                     <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-autolec-green/10 transition-transform duration-300 hover:scale-110">
                       <Icon className="text-autolec-green" size={28} />
                     </div>
