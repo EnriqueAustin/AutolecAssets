@@ -6,6 +6,7 @@ import { ImageCard } from "../components/ImageCard";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { Button } from "../components/ui/Button";
 import { contact, faqs, images, industries, services, stats } from "../data/site";
 
@@ -14,12 +15,7 @@ const industryIcons = { grain: Wheat, maize: Sprout, compost: Recycle, custom: P
 export function Home() {
   return (
     <>
-      <Seo
-        title="Agricultural Machinery Repair, Maintenance & Manufacturing"
-        description="Autolec Assets manufactures, repairs and maintains agricultural machinery, vehicles and equipment in Middelburg, South Africa — including high-capacity baggers and de-baggers."
-        path="/"
-        siteNameFirst
-      />
+      <Seo {...routes.home} />
       {/* Hero */}
       <section className="clip-angle relative min-h-[720px] overflow-hidden bg-ink text-white">
         <img src={images.hero} alt="Autolec agricultural machine in the field" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />

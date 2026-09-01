@@ -1,16 +1,13 @@
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { gallery, images } from "../data/site";
 
 export function About() {
   return (
     <>
-      <Seo
-        title="About Us"
-        description="AAA Autolec was established in 1994 by diesel mechanic and auto-electrician Gideon Steenkamp. Today the team handles boilermaking, manufacturing, rebuilds and site maintenance across South Africa."
-        path="/about"
-      />
+      <Seo {...routes.about} />
       <section className="bg-ink py-20 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="animate-scale-in overflow-hidden rounded-md">

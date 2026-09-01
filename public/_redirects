@@ -1,1 +1,9 @@
-/*    /index.html   200
+# Every route is prerendered to a real file (scripts/prerender.mjs), so there is
+# deliberately NO `/*  /index.html  200` SPA catch-all here any more. With one,
+# every unknown URL would serve the home page's markup under the wrong address —
+# duplicate content for crawlers, and a "soft 404" (HTTP 200 on a missing page).
+#
+# Without it, Netlify serves the prerendered dist/404.html with a real 404 status.
+#
+# NOTE: this means a new route must be added to src/data/routes.ts to be
+# reachable by direct URL. Client-side navigation works either way.

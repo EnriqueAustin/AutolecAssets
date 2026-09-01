@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Lightbox } from "../components/Lightbox";
 import { Reveal } from "../components/Reveal";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { Button } from "../components/ui/Button";
 import { gallery, galleryCategories } from "../data/site";
 
@@ -48,11 +49,7 @@ export function Gallery() {
 
   return (
     <section className="bg-white py-20">
-      <Seo
-        title="Gallery"
-        description="A selection of Autolec baggers, de-baggers, outloaders and workshop builds — agricultural equipment built, rebuilt and delivered across South Africa."
-        path="/gallery"
-      />
+      <Seo {...routes.gallery} />
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <p className="animate-fade-in-down mb-3 text-sm font-extrabold uppercase tracking-wide text-autolec-green">Gallery</p>

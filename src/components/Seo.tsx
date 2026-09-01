@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "../data/routes";
+
 type SeoProps = {
   title: string;
   description: string;
@@ -12,31 +15,74 @@ type SeoProps = {
   siteNameFirst?: boolean;
 };
 
-const SITE_NAME = "Autolec Assets (Pty) Ltd";
-const BASE_URL = "https://aaaautolec.co.za";
-const OG_IMAGE = `${BASE_URL}/og-image.jpg`;
+/**
+ * Keeps the document head in sync with the current route.
+ *
+ * This renders nothing and works imperatively, which is deliberate. The head
+ * tags that matter for crawlers are written into the static HTML at build time
+ * by scripts/prerender.mjs — social crawlers don't run JavaScript, so they have
+ * to be there before React starts. Rendering them as JSX as well would mean
+ * either duplicate tags in the document or a hydration mismatch (renderToString
+ * emits hoistable tags inline in the body, while the client lifts them to head).
+ *
+ * So the prerenderer owns the initial tags, and this component updates them in
+ * place on client-side navigation. In dev, where nothing is prerendered, it
+ * creates the tags on first run instead.
+ */
+function upsertMeta(attr: "name" | "property", key: string, content: string) {
+  const selector = `meta[${attr}="${key}"]`;
+  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
 
-// React 19 hoists these tags into <head> automatically.
+function upsertCanonical(href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement("link");
+    el.rel = "canonical";
+    document.head.appendChild(el);
+  }
+  el.href = href;
+}
+
+function setRobots(noindex: boolean) {
+  const el = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (noindex) {
+    upsertMeta("name", "robots", "noindex, follow");
+  } else if (el) {
+    el.remove();
+  }
+}
+
 export function Seo({ title, description, path = "", noindex = false, siteNameFirst = false }: SeoProps) {
   const fullTitle = siteNameFirst ? `${SITE_NAME} — ${title}` : `${title} | ${SITE_NAME}`;
-  const url = `${BASE_URL}${path}`;
+  const url = `${SITE_URL}${path}`;
 
-  return (
-    <>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      {noindex && <meta name="robots" content="noindex, follow" />}
-      <link rel="canonical" href={url} />
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
-    </>
-  );
+  useEffect(() => {
+    document.title = fullTitle;
+
+    upsertMeta("name", "description", description);
+    upsertCanonical(url);
+
+    upsertMeta("property", "og:type", "website");
+    upsertMeta("property", "og:site_name", SITE_NAME);
+    upsertMeta("property", "og:title", fullTitle);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:url", url);
+    upsertMeta("property", "og:image", OG_IMAGE);
+
+    upsertMeta("name", "twitter:card", "summary_large_image");
+    upsertMeta("name", "twitter:title", fullTitle);
+    upsertMeta("name", "twitter:description", description);
+    upsertMeta("name", "twitter:image", OG_IMAGE);
+
+    setRobots(noindex);
+  }, [fullTitle, description, url, noindex]);
+
+  return null;
 }

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { SpecTable } from "../components/SpecTable";
 import { Button } from "../components/ui/Button";
 import { gallery, images, machines } from "../data/site";
@@ -9,11 +10,7 @@ import { gallery, images, machines } from "../data/site";
 export function Machines() {
   return (
     <>
-      <Seo
-        title="Our Machines — Baggers & De-baggers"
-        description="High-capacity agricultural bagging and de-bagging machines, built for high throughput and simpler maintenance, with loading capacities of 150–200 tonnes per hour."
-        path="/machines"
-      />
+      <Seo {...routes.machines} />
       <section className="relative overflow-hidden bg-ink px-4 py-20 text-white md:px-6">
         <img src={images.bagger} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" />

@@ -1,4 +1,5 @@
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { contact } from "../data/site";
 
 const LAST_UPDATED = "24 June 2026";
@@ -6,11 +7,7 @@ const LAST_UPDATED = "24 June 2026";
 export function Terms() {
   return (
     <>
-      <Seo
-        title="Terms of Use"
-        description="The terms that govern your use of the Autolec Assets website."
-        path="/terms"
-      />
+      <Seo {...routes.terms} />
 
       <section className="industrial-grid bg-field py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-6">

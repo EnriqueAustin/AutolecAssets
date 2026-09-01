@@ -3,16 +3,13 @@ import { ContactForm } from "../components/ContactForm";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { contact } from "../data/site";
 
 export function Contact() {
   return (
     <>
-      <Seo
-        title="Contact Us"
-        description="Get in touch with Autolec Assets for a quote, a custom bagger or de-bagger build, or on-site repair and maintenance. Based at 53 November St, Middelburg, South Africa."
-        path="/contact"
-      />
+      <Seo {...routes.contact} />
       <section className="industrial-grid bg-field py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="animate-fade-in-down mb-4 text-sm font-extrabold uppercase tracking-wide text-autolec-green">Contact us</p>

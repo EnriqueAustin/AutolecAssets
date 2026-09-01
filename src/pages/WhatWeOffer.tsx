@@ -4,6 +4,7 @@ import { ImageCard } from "../components/ImageCard";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/SectionHeading";
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { Button } from "../components/ui/Button";
 import { services } from "../data/site";
 
@@ -46,11 +47,7 @@ const serviceDetails = [
 export function WhatWeOffer() {
   return (
     <>
-      <Seo
-        title="What We Offer — Electrical, Mechanical & Manufacturing"
-        description="Repair, maintenance and manufacturing for agricultural equipment: auto-electrical fault finding, mechanical rebuilds, boilermaking and custom bagger and de-bagger manufacturing."
-        path="/what-we-offer"
-      />
+      <Seo {...routes.whatWeOffer} />
       <section className="industrial-grid bg-field py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="animate-fade-in-down mb-4 text-sm font-extrabold uppercase tracking-wide text-autolec-green">Nature of business</p>

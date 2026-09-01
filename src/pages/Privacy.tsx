@@ -1,4 +1,5 @@
 import { Seo } from "../components/Seo";
+import { routes } from "../data/routes";
 import { contact } from "../data/site";
 
 const LAST_UPDATED = "24 June 2026";
@@ -6,11 +7,7 @@ const LAST_UPDATED = "24 June 2026";
 export function Privacy() {
   return (
     <>
-      <Seo
-        title="Privacy Policy"
-        description="How Autolec Assets collects, uses and protects your personal information in line with South Africa's Protection of Personal Information Act (POPIA)."
-        path="/privacy"
-      />
+      <Seo {...routes.privacy} />
 
       <section className="industrial-grid bg-field py-16">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
