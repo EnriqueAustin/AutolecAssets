@@ -21,7 +21,9 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab") {
-        const focusables = dialogRef.current?.querySelectorAll<HTMLElement>("button");
+        const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
         if (!focusables || focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];

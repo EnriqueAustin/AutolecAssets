@@ -13,6 +13,11 @@ const filters: Filter[] = ["All", ...galleryCategories];
 
 const PAGE_SIZE = 9;
 
+// The lightbox indexes into the full gallery, but the grid renders a filtered,
+// paginated slice. `gallery` is static, so resolve the mapping once at module
+// load rather than scanning the array for every card on every render.
+const galleryIndexOf = new Map(gallery.map((item, index) => [item, index]));
+
 export function Gallery() {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
   const [page, setPage] = useState(1);
@@ -85,7 +90,7 @@ export function Gallery() {
 
         <div key={`${activeFilter}-${currentPage}`} className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
           {pageItems.map((item, i) => {
-            const galleryIndex = gallery.indexOf(item);
+            const galleryIndex = galleryIndexOf.get(item) ?? 0;
             return (
               <Reveal key={item.title} delay={(i % 3) * 100}>
                 <button

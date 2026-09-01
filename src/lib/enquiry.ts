@@ -21,7 +21,11 @@ export const isLiveDelivery = Boolean(ENDPOINT);
 export async function submitEnquiry(payload: EnquiryPayload): Promise<void> {
   if (!ENDPOINT) {
     // STUB MODE — no endpoint configured. Do not deliver to any inbox yet.
-    console.info("[enquiry stub] would deliver:", payload);
+    // Only log in development: the payload carries the visitor's name, email and
+    // phone, which must never reach a production browser console (POPIA).
+    if (import.meta.env.DEV) {
+      console.info("[enquiry stub] would deliver:", payload);
+    }
     await new Promise((resolve) => setTimeout(resolve, 600));
     return;
   }
