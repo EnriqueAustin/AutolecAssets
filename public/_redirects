@@ -7,3 +7,16 @@
 #
 # NOTE: this means a new route must be added to src/data/routes.ts to be
 # reachable by direct URL. Client-side navigation works either way.
+
+# Old 2022 site (plain HTML on Afrihost). These URLs are indexed by Google, so
+# send them to their new homes permanently. Not forced (no `!`): none of these
+# files exist in dist/, so the rules only ever fire for the old addresses.
+# /index.html is left out on purpose — it still serves the home page, whose
+# canonical tag points at /.
+/machines.html        /machines        301
+/what-we-offer.html   /what-we-offer   301
+/about.html           /about           301
+/gallery/1.html       /gallery         301
+/gallery/2.html       /gallery         301
+/gallery/3.html       /gallery         301
+/gallery/4.html       /gallery         301
