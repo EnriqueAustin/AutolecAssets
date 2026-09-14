@@ -1,5 +1,4 @@
 import { type FormEvent, useState } from "react";
-import { Link } from "react-router-dom";
 import { Send } from "lucide-react";
 import { Button } from "./ui/Button";
 import { submitEnquiry, isLiveDelivery } from "../lib/enquiry";
@@ -105,8 +104,7 @@ export function ContactForm({ heading = "Request a Quote", compact = false }: Co
       </div>
 
       <p className="mt-3 text-xs leading-5 text-soil/50">
-        By sending this enquiry you consent to us using your details to respond to you, in line with our{" "}
-        <Link to="/privacy" className="underline hover:text-autolec-green">Privacy Policy</Link>.
+        By sending this enquiry you consent to us using your details to respond to you.
       </p>
     </form>
   );

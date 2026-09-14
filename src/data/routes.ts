@@ -84,6 +84,7 @@ export const routes = {
     description:
       "How Autolec Assets collects, uses and protects your personal information in line with South Africa's Protection of Personal Information Act (POPIA).",
     priority: 0.3,
+    noindex: true,
   },
   terms: {
     path: "/terms",
@@ -91,6 +92,7 @@ export const routes = {
     label: "Terms of Use",
     description: "The terms that govern your use of the Autolec Assets website.",
     priority: 0.3,
+    noindex: true,
   },
   notFound: {
     path: "/404",
