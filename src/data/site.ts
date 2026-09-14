@@ -5,7 +5,7 @@ export const contact = {
   officeTel: "+27132461461",
   gideon: "082 444 3875",
   heila: "072 214 5601",
-  whatsapp: "073 859 5637",
+  whatsapp: "082 444 3875",
   email: "steenkampgideon@gmail.com",
   address: ["53 November St", "Middelburg", "1050", "South Africa"],
   facebook: "https://www.facebook.com/aaaautolec.co.za/",
