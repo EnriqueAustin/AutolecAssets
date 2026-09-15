@@ -31,17 +31,21 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<void> {
   }
 
   // FormSubmit control fields (underscore-prefixed) shape the delivered email:
-  //  _subject   — the email subject line
-  //  _template  — "table" renders the fields as a tidy table
-  //  _captcha   — "false" skips FormSubmit's captcha page (needed for AJAX posts)
+  //  _subject      — the email subject line
+  //  _template     — "basic" lists each field with plain formatting
+  //  _replyto      — hitting Reply goes to the visitor, not FormSubmit
+  //  _captcha      — "false" skips FormSubmit's captcha page (needed for AJAX posts)
+  // The other keys are printed verbatim as the field labels in the email. Keep them
+  // single words: FormSubmit fails to deliver the fields when a key contains a space.
   const body = {
-    name: payload.name,
-    email: payload.email,
-    phone: payload.phone,
-    subject: payload.subject || "",
-    message: payload.message,
+    Name: payload.name,
+    Email: payload.email,
+    Phone: payload.phone,
+    Enquiry: payload.subject || "",
+    Message: payload.message,
     _subject: `New enquiry from ${payload.name || "website visitor"} — AAA Autolec website`,
-    _template: "table",
+    _template: "basic",
+    _replyto: payload.email,
     _captcha: "false",
   };
 
